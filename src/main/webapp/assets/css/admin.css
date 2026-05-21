@@ -1,0 +1,330 @@
+/* ============================================================
+   BookMyEvent — Admin Panel Stylesheet
+   Enhanced with Premium Colors & Modern Design
+   ============================================================ */
+
+/* Admin theme overrides */
+body.admin-theme {
+    --primary:           #003580;
+    --primary-dark:      #002a66;
+    --primary-darker:    #001d4d;
+    --primary-light:     #e6eef8;
+    --primary-light-2:   #ccddf0;
+
+    --accent:            #009fe3;
+    --accent-dark:       #007fb5;
+    --accent-light:      #e0f4fd;
+
+    --secondary:         #feba02;
+    --secondary-dark:    #d9a002;
+    --secondary-light:   #fff7e0;
+
+    --primary-rgb:       0, 53, 128;
+    --accent-rgb:        0, 159, 227;
+    --secondary-rgb:     254, 186, 2;
+
+    --bg:                #f7f9fc;
+    --surface:           #ffffff;
+    --surface-2:         #f3f6fb;
+    --surface-3:         #eef2f7;
+    --border:            rgba(0, 53, 128, 0.1);
+    --border-strong:     rgba(0, 53, 128, 0.15);
+    --text-muted:        #666666;
+    --text-light:        #94a3b8;
+
+    --shadow:            0 8px 24px rgba(0, 53, 128, 0.08);
+    --shadow-lg:         0 16px 32px rgba(0, 53, 128, 0.1);
+    --shadow-xl:         0 24px 48px rgba(0, 53, 128, 0.12);
+    --glow:              0 0 0 4px rgba(0, 159, 227, 0.15);
+
+    --hero-gradient:     linear-gradient(135deg, #003580 0%, #009fe3 100%);
+    --hero-gradient-2:   linear-gradient(135deg, #003580 0%, #00c4f5 100%);
+    --accent-gradient:   linear-gradient(135deg, #009fe3 0%, #00c4f5 100%);
+    --premium-gradient:  linear-gradient(135deg, #003580 0%, #009fe3 100%);
+}
+
+body.admin-theme {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Admin page header */
+.admin-page-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 28px 36px;
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.2);
+}
+.admin-page-header::before {
+    content: none;
+}
+.admin-page-header h1 {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    position: relative;
+    z-index: 1;
+}
+.admin-page-header p {
+    opacity: .85;
+    font-size: .9rem;
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+}
+
+/* Dashboard welcome */
+.dashboard-welcome {
+    background: var(--hero-gradient);
+    color: #fff;
+    border-radius: var(--radius-lg);
+    padding: 40px 40px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,.18);
+}
+.dashboard-welcome::before,
+.dashboard-welcome::after {
+    content: none;
+}
+.dashboard-welcome h1 {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.3px;
+}
+.dashboard-welcome p {
+    opacity: .92;
+    font-size: 1rem;
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+}
+
+/* Quick actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+.quick-action-card {
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    text-decoration: none;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+}
+.quick-action-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(var(--primary-rgb), .06), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+.quick-action-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+    color: var(--primary-dark);
+}
+.quick-action-card:hover::before {
+    opacity: 1;
+}
+.quick-action-card .qa-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+}
+.quick-action-card .qa-label {
+    font-weight: 700;
+    font-size: .9rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Popular events table styling */
+.popular-events-table thead {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* Status badges */
+.status-confirmed {
+    background: rgba(16, 185, 129, .1);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, .3);
+}
+.status-pending   {
+    background: rgba(245, 158, 11, .1);
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, .3);
+}
+.status-cancelled {
+    background: rgba(239, 68, 68, .1);
+    color: #991b1b;
+    border: 1px solid rgba(239, 68, 68, .3);
+}
+.status-active    {
+    background: rgba(16, 185, 129, .1);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, .3);
+}
+.status-blocked   {
+    background: rgba(239, 68, 68, .1);
+    color: #991b1b;
+    border: 1px solid rgba(239, 68, 68, .3);
+}
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.quick-actions {
+    background: rgba(255,255,255,.65);
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.quick-action-card {
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.quick-action-card .qa-icon {
+    color: var(--primary);
+}
+
+.quick-action-card .qa-label {
+    color: var(--text-dark);
+}
+
+.quick-action-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+    color: var(--primary-dark);
+}
+
+.card,
+.table-container,
+.stats-grid,
+.section-card,
+.form-section {
+    background: #fff;
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.table-container thead,
+.popular-events-table thead {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* Form section in admin */
+.form-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+.form-section-title {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+    color: var(--primary);
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    letter-spacing: -0.3px;
+}
+.form-row-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Admin utility panels */
+.admin-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.admin-strip-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+}
+.admin-strip-card h4 {
+    font-family: var(--font-head);
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+}
+
+.admin-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-callout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+}
+
+.admin-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--accent-rgb), .2);
+    background: rgba(var(--accent-rgb), .1);
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--primary);
+}

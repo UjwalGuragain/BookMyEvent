@@ -5,23 +5,33 @@ import com.bookmyevent.service.EventService;
 import com.bookmyevent.service.ReportService;
 import com.bookmyevent.service.UserService;
 import com.bookmyevent.service.BookingService;
+import com.bookmyevent.service.ContactMessageService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Part;
+import jakarta.servlet.annotation.MultipartConfig;
 
+import java.io.File;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.util.UUID;
 import java.io.IOException;
 import java.sql.Date;
 import java.sql.Time;
 
 @WebServlet("/admin/*")
+@MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 1024 * 1024 * 5, maxRequestSize = 1024 * 1024 * 10)
 public class AdminController extends HttpServlet {
 
     private final EventService   eventService   = new EventService();
     private final UserService    userService    = new UserService();
     private final BookingService bookingService = new BookingService();
     private final ReportService  reportService  = new ReportService();
+    private final ContactMessageService messageService = new ContactMessageService();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
@@ -82,6 +92,16 @@ public class AdminController extends HttpServlet {
                 req.getRequestDispatcher("/views/admin/manageBookings.jsp").forward(req, resp);
                 break;
 
+            case "/messages":
+                req.setAttribute("messages", messageService.getAllMessages());
+                req.getRequestDispatcher("/views/admin/messages.jsp").forward(req, resp);
+                break;
+
+            case "/messages/read":
+                messageService.markAsRead(Integer.parseInt(req.getParameter("id")));
+                resp.sendRedirect(req.getContextPath() + "/admin/messages");
+                break;
+
             default:
                 resp.sendRedirect(req.getContextPath() + "/admin/dashboard");
         }
@@ -126,7 +146,7 @@ public class AdminController extends HttpServlet {
         }
     }
 
-    private Event buildEventFromRequest(HttpServletRequest req) {
+    private Event buildEventFromRequest(HttpServletRequest req) throws ServletException, IOException {
         Event event = new Event();
         event.setTitle(req.getParameter("title"));
         event.setDescription(req.getParameter("description"));
@@ -136,7 +156,45 @@ public class AdminController extends HttpServlet {
         event.setTicketPrice(Double.parseDouble(req.getParameter("ticketPrice")));
         event.setTotalSeats(Integer.parseInt(req.getParameter("totalSeats")));
         event.setCategoryId(Integer.parseInt(req.getParameter("categoryId")));
-        event.setImagePath(req.getParameter("imagePath"));
+        
+        Part filePart = req.getPart("imageFile");
+        if (filePart != null && filePart.getSize() > 0) {
+            String fileName = UUID.randomUUID().toString() + "_" + getSubmittedFileName(filePart);
+            
+            // Save to src dir so it persists across rebuilds
+            String uploadPathSrc = "e:\\BookMyEvent\\src\\main\\webapp\\assets\\images\\events";
+            File uploadDirSrc = new File(uploadPathSrc);
+            if (!uploadDirSrc.exists()) uploadDirSrc.mkdirs();
+            
+            File fileSrc = new File(uploadDirSrc, fileName);
+            try (InputStream input = filePart.getInputStream()) {
+                Files.copy(input, fileSrc.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
+            
+            // Save to target dir so it reflects immediately
+            String uploadPathTarget = req.getServletContext().getRealPath("/assets/images/events");
+            if (uploadPathTarget != null) {
+                File uploadDirTarget = new File(uploadPathTarget);
+                if (!uploadDirTarget.exists()) uploadDirTarget.mkdirs();
+                File fileTarget = new File(uploadDirTarget, fileName);
+                try (InputStream input = filePart.getInputStream()) {
+                    Files.copy(input, fileTarget.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+            event.setImagePath(fileName);
+        } else {
+            event.setImagePath(req.getParameter("currentImagePath"));
+        }
         return event;
+    }
+
+    private String getSubmittedFileName(Part part) {
+        for (String cd : part.getHeader("content-disposition").split(";")) {
+            if (cd.trim().startsWith("filename")) {
+                String fileName = cd.substring(cd.indexOf('=') + 1).trim().replace("\"", "");
+                return fileName.substring(fileName.lastIndexOf('/') + 1).substring(fileName.lastIndexOf('\\') + 1);
+            }
+        }
+        return null;
     }
 }

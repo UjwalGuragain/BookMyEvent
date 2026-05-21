@@ -1,0 +1,298 @@
+/* ============================================================
+   BookMyEvent — Responsive Stylesheet
+   Optimized for All Screen Sizes
+   ============================================================ */
+
+/* Tablet: <= 1024px */
+@media (max-width: 1024px) {
+    .event-detail {
+        grid-template-columns: 1fr;
+    }
+    .event-detail-img {
+        height: 300px;
+    }
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+    .split-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+}
+
+/* Mobile: <= 768px */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 16px;
+        height: 64px;
+        flex-wrap: wrap;
+    }
+    .nav-toggle {
+        display: inline-flex;
+    }
+    .nav-links {
+        gap: 8px;
+        flex-wrap: nowrap;
+        font-size: .85rem;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 12px;
+        background: var(--surface);
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-sm);
+    }
+    .nav-links.nav-open {
+        display: flex;
+    }
+    .nav-links li a {
+        padding: 8px 12px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    .hero p  {
+        font-size: 1.1rem;
+    }
+    .page-hero {
+        padding: 48px 24px;
+    }
+    .page-hero-title {
+        font-size: 1.8rem;
+    }
+
+    .container,
+    .page-shell {
+        padding: 20px 16px;
+    }
+    .full-bleed {
+        margin-left: -20px;
+        margin-right: -20px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .section {
+        padding: 40px 28px;
+        margin: 28px 0;
+    }
+    .auth-card {
+        padding: 40px 28px;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+    .footer {
+        padding: 32px 20px;
+    }
+    .stats-grid  {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .form-row   {
+        grid-template-columns: 1fr;
+    }
+    .form-row-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-bar input,
+    .search-bar select {
+        min-width: unset;
+        width: 100%;
+    }
+
+    .page-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ticket-card {
+        margin: 20px 16px;
+    }
+    .payment-card {
+        padding: 32px 24px;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    thead th {
+        font-size: .75rem;
+        padding: 12px 14px;
+    }
+    tbody td {
+        padding: 12px 14px;
+        font-size: .85rem;
+    }
+
+    .event-detail {
+        padding: 28px;
+    }
+    .static-page  {
+        padding: 40px 20px;
+    }
+    .static-page h1 {
+        font-size: 2rem;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .page-title {
+        font-size: 1.8rem;
+    }
+
+    .profile-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+
+    .card, .stat-card, .collection-card, .step-card, .helper-card {
+        padding: 24px;
+    }
+
+    .payment-methods {
+        grid-template-columns: 1fr 1fr;
+    }
+    .auth-shell,
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+    .auth-hero {
+        padding: 48px 24px;
+    }
+    .auth-panel {
+        padding: 40px 24px;
+    }
+}
+
+/* Small Mobile: <= 480px */
+@media (max-width: 480px) {
+    .stats-grid, .collection-grid, .steps-grid, .helper-grid, .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .nav-brand a {
+        font-size: 1.2rem;
+    }
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    .hero p {
+        font-size: .95rem;
+    }
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+    .wishlist-grid {
+        grid-template-columns: 1fr;
+    }
+    .table-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .form-row-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .page-hero {
+        padding: 32px 16px;
+    }
+
+    .page-hero-title {
+        font-size: 1.5rem;
+    }
+
+    .page-hero-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn-hero {
+        width: 100%;
+    }
+
+    .auth-card, .card, .stat-card, .collection-card, .step-card, .helper-card {
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+
+    .event-detail-img {
+        height: 200px;
+    }
+
+    .hero-badges {
+        flex-direction: column;
+    }
+    .hero-badge {
+        width: 100%;
+    }
+    .auth-hero {
+        padding: 36px 20px;
+    }
+    .auth-panel {
+        padding: 32px 20px;
+    }
+}
+
+/* Extra Small Mobile: <= 320px */
+@media (max-width: 320px) {
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+    .page-title {
+        font-size: 1.4rem;
+    }
+    .btn {
+        padding: 9px 16px;
+        font-size: .8rem;
+    }
+    .stats-grid {
+        gap: 12px;
+    }
+}
+
+/* Print: booking confirmation */
+@media print {
+    .navbar, .footer, .btn, nav {
+        display: none !important;
+    }
+    .ticket-card {
+        box-shadow: none;
+        border: 2px solid #333;
+    }
+    body {
+        background: #fff;
+    }
+}
