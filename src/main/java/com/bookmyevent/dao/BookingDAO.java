@@ -6,9 +6,18 @@ import com.bookmyevent.util.DBConnection;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * DAO (Data Access Object) class for handling booking-related
+ * database operations.
+ */
 public class BookingDAO {
 
+    /**
+     * Creates a new booking in the database.
+     *
+     * @param booking Booking object containing booking details
+     * @return generated booking ID if successful, otherwise -1
+     */
     public int createBooking(Booking booking) {
         String sql = "INSERT INTO bookings (user_id, event_id, number_of_tickets, total_amount, status) VALUES (?, ?, ?, ?, 'PENDING')";
         try (Connection conn = DBConnection.getConnection();
