@@ -6,9 +6,17 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    private static final String URL      = "jdbc:mysql://localhost:3306/bookmyevent?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-    private static final String USER     = "root";
-    private static final String PASSWORD = "12345";
+    private static final String URL =
+            System.getenv().getOrDefault(
+                    "DB_URL",
+                    "jdbc:mysql://localhost:3306/bookmyevent?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+            );
+
+    private static final String USER =
+            System.getenv().getOrDefault("DB_USER", "root");
+
+    private static final String PASSWORD =
+            System.getenv().getOrDefault("DB_PASSWORD", "12345");
 
     static {
         try {
@@ -20,15 +28,5 @@ public class DBConnection {
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
-    }
-
-    public static void closeConnection(Connection conn) {
-        if (conn != null) {
-            try {
-                conn.close();
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
     }
 }
